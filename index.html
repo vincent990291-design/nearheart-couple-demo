@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NearHeart · 贴贴心 V4 — 双机交互原型</title>
+  <title>NearHeart — Long-Distance Couple Space &amp; Doodle Wallpaper Maker</title>
   <style>
     :root {
       --paper: #FFF5F7;
@@ -796,21 +796,22 @@
 <body>
   <div class="topbar">
     <div>
-      <h1>NearHeart · 贴贴心 V9.1 — 双机交互原型</h1>
-      <p>聚焦核心 4 栏 · AI 灵魂画手一键美颜 · 双城倒计时与轻报备 · 轻纸条/漂流瓶/萌宠</p>
+      <h1 id="topbarTitle">NearHeart — Long-Distance Couple Space</h1>
+      <p id="topbarSub">Dual-Phone Live Space · Doodle-to-Lockscreen Wallpaper · Midnight Bottle · Pet Notes</p>
     </div>
     <div class="controls">
-      <button onclick="openCover()">✨ 看封面</button>
-      <button onclick="openSetup()">⚙️ 改双城/日期</button>
-      <button onclick="copyInviteNote(0)">💌 邀请 TA</button>
-      <button onclick="toggleLang()">切换 EN / 中文</button>
+      <button id="btnCover" onclick="openCover()">✨ Cover</button>
+      <button id="btnSetup" onclick="openSetup()">⚙️ Cities &amp; Dates</button>
+      <button id="btnInvite" onclick="copyInviteNote(0)">💌 Invite Partner</button>
+      <button id="btnLang" onclick="toggleLang()">中文 / EN</button>
       <label class="btn">
-        📷 上传合照
+        <span id="btnPhotoText">📷 Couple Photo</span>
         <input type="file" accept="image/*" style="display:none" onchange="handleGlobalPhotoUpload(event)" />
       </label>
-      <button onclick="openShop(0)" class="primary">🛒 宠物商城 (🪙 <span id="topCoins">180</span>)</button>
-      <button onclick="openPaywall()">👑 Pro · $29.99/年</button>
-      <button onclick="resetDemoState()">↺ 重置演示</button>
+      <button onclick="openShop(0)" class="primary"><span id="btnShopText">🛒 Pet Shop</span> (🪙 <span id="topCoins">180</span>)</button>
+      <button id="btnPaywall" onclick="openPaywall()">🎁 Gift Pass · $7.99</button>
+      <button id="btnFunnel" style="display:none;background:#FFF0F6;color:var(--coral);border-color:var(--coral);" onclick="openFunnelModal()">📊 Funnel</button>
+      <button id="btnReset" onclick="resetDemoState()">↺ Reset</button>
     </div>
   </div>
 
@@ -819,7 +820,7 @@
     <div class="cover-card">
       <div class="cover-bokeh" style="width:140px;height:140px;top:-30px;left:-30px;"></div>
       <div class="cover-bokeh" style="width:110px;height:110px;bottom:40px;right:-24px;animation-delay:1.5s;"></div>
-      <div class="cover-badge">✦ 异地恋专属双向互动空间 ✦</div>
+      <div class="cover-badge" id="coverBadge">✦ PRIVATE COUPLE SPACE FOR LONG DISTANCE ✦</div>
       <div class="cover-visual">
         <div class="cover-polaroid left">
           <div class="cover-mini-art" style="background:linear-gradient(135deg,#FFB5CE 0%,#FFD6BE 55%,#FFF2E6 100%);">
@@ -828,8 +829,8 @@
               <path d="M12 52 Q30 34 52 46 T92 44 L92 64 L12 64 Z" fill="rgba(255,255,255,0.52)"/>
             </svg>
           </div>
-          <div id="coverCityA" style="font-size:11px;font-weight:800;color:#3D222D;">上海 · 22:16</div>
-          <div id="coverTempA" style="font-size:9.5px;color:#8E6575;font-weight:600;">14°C 多云</div>
+          <div id="coverCityA" style="font-size:11px;font-weight:800;color:#3D222D;">Shanghai · 22:16</div>
+          <div id="coverTempA" style="font-size:9.5px;color:#8E6575;font-weight:600;">14°C</div>
         </div>
         <div class="cover-polaroid right">
           <div class="cover-mini-art" style="background:linear-gradient(135deg,#FFF6F9 0%,#FFE2EE 100%);">
@@ -837,8 +838,8 @@
               <path d="M50 48 C34 38 25 27 28 19 C31 12 42 13 50 22 C58 13 69 12 72 19 C75 27 66 38 50 48 Z" fill="none" stroke="#E85D88" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <div id="coverCityB" style="font-size:11px;font-weight:800;color:#3D222D;">台北 · 22:16</div>
-          <div id="coverTempB" style="font-size:9.5px;color:#8E6575;font-weight:600;">18°C 小雨</div>
+          <div id="coverCityB" style="font-size:11px;font-weight:800;color:#3D222D;">Taipei · 22:16</div>
+          <div id="coverTempB" style="font-size:9.5px;color:#8E6575;font-weight:600;">18°C</div>
         </div>
         <div class="cover-heart-seal">
           <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg">
@@ -846,11 +847,11 @@
           </svg>
         </div>
       </div>
-      <div class="cover-distance-pill" id="coverDistPill">682 km · 心跳实时同步</div>
+      <div class="cover-distance-pill" id="coverDistPill">682 km · Live Sync</div>
       <div class="cover-title">NearHeart · 贴贴心</div>
-      <div class="cover-sub">隔着山海，也要把心动贴在你的屏幕上</div>
-      <button class="cover-cta" onclick="enterAppFromCover()">💗 开启我们的双城空间</button>
-      <div style="margin-top:12px;font-size:10.5px;color:#8E6575;font-weight:600;">iOS Widget · 双人实时同步 · 专属情侣小宇宙</div>
+      <div class="cover-sub" id="coverSub">Miles apart, yet every doodle lands on their lockscreen</div>
+      <button class="cover-cta" id="coverCta" onclick="enterAppFromCover()">💗 Open Our Couple Space</button>
+      <div id="coverFoot" style="margin-top:12px;font-size:10.5px;color:#8E6575;font-weight:600;">Works on iPhone &amp; Android · Zero App Download · HD Lockscreen Export</div>
     </div>
   </div>
 
@@ -858,34 +859,34 @@
   <div class="cover-overlay hidden" id="setupOverlay">
     <div class="cover-card">
       <div class="cover-bokeh" style="width:120px;height:120px;top:-20px;right:-20px;"></div>
-      <div class="cover-badge">✦ STEP 1 / 2 · 定制双城空间 ✦</div>
-      <div class="cover-title" style="font-size:26px;margin-top:10px;">选择城市与重要日子</div>
-      <div class="cover-sub" style="margin-bottom:14px;">选好后，距离、时差和见面倒计时会自动算好</div>
+      <div class="cover-badge" id="setupBadge">✦ STEP 1 / 2 · CUSTOMIZE YOUR SPACE ✦</div>
+      <div class="cover-title" id="setupTitle" style="font-size:26px;margin-top:10px;">Choose Cities &amp; Special Dates</div>
+      <div class="cover-sub" id="setupSub" style="margin-bottom:14px;">Distance, time difference &amp; meetup countdown update automatically</div>
       <div class="setup-grid">
         <div class="setup-field">
-          <label>🐻 我的昵称 &amp; 城市</label>
-          <input type="text" id="setupNameA" placeholder="例如：Milo" oninput="updateSetupPreview()" />
+          <label id="lblSetupA">🐻 My Name &amp; City</label>
+          <input type="text" id="setupNameA" placeholder="e.g. Milo" oninput="updateSetupPreview()" />
           <select id="setupCityA" onchange="updateSetupPreview()"></select>
         </div>
         <div class="setup-field">
-          <label>🐰 TA 的昵称 &amp; 城市</label>
-          <input type="text" id="setupNameB" placeholder="例如：June" oninput="updateSetupPreview()" />
+          <label id="lblSetupB">🐰 Partner's Name &amp; City</label>
+          <input type="text" id="setupNameB" placeholder="e.g. June" oninput="updateSetupPreview()" />
           <select id="setupCityB" onchange="updateSetupPreview()"></select>
         </div>
       </div>
       <div class="setup-grid">
         <div class="setup-field">
-          <label>🗓️ 下次见面日期</label>
+          <label id="lblSetupMeetup">🗓️ Next Meetup Date</label>
           <input type="date" id="setupMeetup" onchange="updateSetupPreview()" />
         </div>
         <div class="setup-field">
-          <label>💗 在一起纪念日</label>
+          <label id="lblSetupStarted">💗 Anniversary Date</label>
           <input type="date" id="setupStarted" onchange="updateSetupPreview()" />
         </div>
       </div>
-      <div class="setup-preview-pill" id="setupLivePreview">上海 ↔ 台北 · 682 km · 无时差 · 还有 47 天见面</div>
-      <button class="cover-cta" onclick="goToPetAdoptStep()">下一步：领养你们的宠物 →</button>
-      <button class="setup-link" onclick="backToCoverFromSetup()">← 返回封面</button>
+      <div class="setup-preview-pill" id="setupLivePreview">Shanghai ↔ Taipei · 682 km · Same time · 47d left</div>
+      <button class="cover-cta" id="btnNextPet" onclick="goToPetAdoptStep()">Next: Adopt Your Couple Pet →</button>
+      <button class="setup-link" id="btnBackCover" onclick="backToCoverFromSetup()">← Back to Cover</button>
     </div>
   </div>
 
@@ -893,20 +894,20 @@
   <div class="cover-overlay hidden" id="petAdoptOverlay">
     <div class="cover-card">
       <div class="cover-bokeh" style="width:120px;height:120px;top:-20px;left:-20px;"></div>
-      <div class="cover-badge">✦ STEP 2 / 2 · 领养专属宠物 ✦</div>
-      <div class="cover-title" style="font-size:25px;margin-top:10px;">领养你们的第一只小宠物</div>
-      <div class="cover-sub" style="margin-bottom:12px;">每天和 TA 聊天打卡，小家伙就会慢慢长大陪着你们</div>
+      <div class="cover-badge" id="adoptBadge">✦ STEP 2 / 2 · ADOPT YOUR PET ✦</div>
+      <div class="cover-title" id="adoptTitle" style="font-size:25px;margin-top:10px;">Adopt Your First Couple Pet</div>
+      <div class="cover-sub" id="adoptSub" style="margin-bottom:12px;">Send notes &amp; check in daily so your little buddy grows with you</div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:12px;">
         <div id="adoptPetHero" style="width:94px;height:94px;border-radius:50%;background:rgba(255,255,255,0.92);border:2.5px solid rgba(255,255,255,0.98);box-shadow:0 10px 26px rgba(232,93,136,0.2);display:flex;align-items:center;justify-content:center;"></div>
-        <span class="cover-distance-pill" id="adoptPetSpecies" style="margin-bottom:0;">粉糯糯小鸡</span>
+        <span class="cover-distance-pill" id="adoptPetSpecies" style="margin-bottom:0;">Mochi Chick</span>
       </div>
       <div class="setup-field" style="margin-bottom:14px;text-align:left;">
-        <label>🐾 给小宠物起个专属名字</label>
-        <input type="text" id="setupPetName" placeholder="例如：草莓大福" />
+        <label id="lblPetName">🐾 Name Your Couple Pet</label>
+        <input type="text" id="setupPetName" placeholder="e.g. Mochi" />
         <div class="setup-pet-grid" id="setupPetPicker"></div>
       </div>
-      <button class="cover-cta" onclick="applySetupAndEnter()">💗 带它回家，进入双城空间</button>
-      <button class="setup-link" onclick="backToCitySetup()">← 返回修改城市与日期</button>
+      <button class="cover-cta" id="btnAdoptEnter" onclick="applySetupAndEnter()">💗 Bring It Home &amp; Enter Space</button>
+      <button class="setup-link" id="btnBackCities" onclick="backToCitySetup()">← Back to Cities &amp; Dates</button>
     </div>
   </div>
 
@@ -950,29 +951,60 @@
     </div>
   </div>
 
-  <!-- Pro Paywall 预览弹窗 -->
+  <!-- Digital Gift Pass Fake Door 测转化弹窗 -->
   <div class="modal-backdrop" id="paywallModal" onclick="if(event.target===this)closePaywall()">
     <div class="modal">
-      <div class="hero-tag">1 PAYS · BOTH PHONES UNLOCK · 7天免费试用</div>
-      <h2 style="margin:4px 0 6px;font-family:Georgia,serif;">NearHeart Pro</h2>
-      <p id="paywallDesc" style="font-size:13px;color:var(--ink2);margin-top:0;"></p>
-      <div style="font-size:12px;color:var(--ink);background:var(--petal);padding:10px 12px;border-radius:12px;margin-bottom:10px;line-height:1.6;">
-        <div>✨ <b>AI 灵魂画手一键美颜</b>（手残涂鸦秒变宫崎骏/贴纸/霓虹壁纸）</div>
-        <div>📌 <b>iOS 桌面涂鸦小组件 + 合照背景</b>（解锁手机第一眼看到 TA）</div>
-        <div>💌 <b>无限回忆冰箱贴墙 + 午夜漂流瓶</b>（一人开通双人解锁）</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="hero-tag" id="pwBadge">1 PAYS · BOTH PHONES UNLOCK</div>
+        <button style="padding:3px 8px;" onclick="closePaywall()">✕</button>
       </div>
-      <div class="card" style="margin-bottom:8px;border:2px solid var(--coral);background:#FFF5F8;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <b>年度双人共享（主推 · 省 68%）</b>
-            <div style="font-size:11px;color:var(--ink2);">含 7 天免费试用 · 折合每人仅 $1.25/月</div>
+      <div id="paywallStep1">
+        <h2 id="pwTitle" style="margin:6px 0 4px;font-family:Georgia,serif;">NearHeart Digital Gift Pass</h2>
+        <p id="paywallDesc" style="font-size:12.5px;color:var(--ink2);margin-top:0;"></p>
+        <div id="pwPerks" style="font-size:12px;color:var(--ink);background:var(--petal);padding:10px 12px;border-radius:12px;margin-bottom:10px;line-height:1.65;"></div>
+        <div class="card" style="margin-bottom:12px;border:2px solid var(--coral);background:#FFF5F8;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <b id="pwOfferTitle">Early-Bird Couple Pass (One-Time)</b>
+              <div id="pwOfferSub" style="font-size:11px;color:var(--ink2);">50% OFF · Works on iPhone &amp; Android Web</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px;color:var(--ink2);text-decoration:line-through;">$14.99</div>
+              <span style="color:var(--coral);font-weight:800;font-size:18px;">$7.99</span>
+            </div>
           </div>
-          <span style="color:var(--coral);font-weight:800;font-size:15px;">$29.99 / yr</span>
         </div>
+        <button id="pwBuyBtn" class="primary" style="width:100%;justify-content:center;padding:12px;font-size:14px;" onclick="clickBuyIntent()">💗 Claim Early-Bird Pass — $7.99</button>
       </div>
-      <div class="card" style="margin-bottom:8px;"><b>月度双人共享（Anchor）</b> — <span style="color:var(--ink2);font-weight:800;">$7.99 / mo</span></div>
-      <div class="card" style="margin-bottom:14px;"><b>永久买断（Lifetime）</b> — <span style="color:var(--coral);font-weight:800;">$49.99</span></div>
-      <button class="primary" style="width:100%;justify-content:center;padding:11px;" onclick="closePaywall()">关闭预览</button>
+      <div id="paywallStep2" style="display:none;">
+        <h2 id="pwWaitTitle" style="margin:6px 0 4px;font-family:Georgia,serif;">🎉 You're on the Early-Bird List!</h2>
+        <p id="pwWaitDesc" style="font-size:12.5px;color:var(--ink2);margin-top:0;">Private Beta opens this week — leave your email to lock $7.99 (50% OFF) &amp; get your private couple invite link first.</p>
+        <form onsubmit="submitEarlyBirdEmail(event)" style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+          <input id="pwEmailInput" type="email" required placeholder="your@email.com" style="padding:10px 12px;font-size:13px;" />
+          <select id="pwDeviceSelect" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border);font-size:12px;">
+            <option value="iPhone + iPhone">iPhone + iPhone</option>
+            <option value="iPhone + Android">iPhone + Android</option>
+            <option value="Android + Android">Android + Android</option>
+          </select>
+          <button id="pwSubmitEmailBtn" type="submit" class="primary" style="width:100%;justify-content:center;padding:11px;">🔒 Lock $7.99 Early-Bird Spot</button>
+        </form>
+        <div id="pwSubmittedBox" style="display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFF4F8;border:1px solid var(--coral);font-size:12px;color:var(--coral);font-weight:700;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 站长转化漏斗面板 (?admin=1) -->
+  <div class="modal-backdrop" id="funnelModal" onclick="if(event.target===this)closeFunnelModal()">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="margin:0;font-family:Georgia,serif;font-size:18px;">📊 测转化漏斗面板 (Local)</h2>
+        <button style="padding:4px 9px;" onclick="closeFunnelModal()">✕</button>
+      </div>
+      <div id="funnelStatsBody" style="font-size:12px;line-height:1.7;"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="primary" style="flex:1;justify-content:center;padding:9px;" onclick="copyFunnelCSV()">📋 复制邮箱 CSV</button>
+        <button style="flex:1;justify-content:center;padding:9px;" onclick="closeFunnelModal()">关闭</button>
+      </div>
     </div>
   </div>
 
@@ -1124,7 +1156,7 @@
     ];
 
     const state = {
-      lang: 'zh',
+      lang: 'en',
       hasEnteredApp: false,
       photoDataUrl: null,
       chatBgPhotoUrl: null,
@@ -1200,15 +1232,164 @@
     };
 
     function t(en, zh) { return state.lang === 'en' ? en : zh; }
+    const WAITLIST_ENDPOINT = '';
+    const FUNNEL_STORAGE_KEY = 'nearheart_funnel_v1';
+    function getFunnelData() {
+      try {
+        const raw = localStorage.getItem(FUNNEL_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      } catch (_) {}
+      return { counts: {}, leads: [] };
+    }
+    function trackEvent(name, meta) {
+      try {
+        const data = getFunnelData();
+        data.counts[name] = (data.counts[name] || 0) + 1;
+        data.lastUpdated = new Date().toISOString();
+        localStorage.setItem(FUNNEL_STORAGE_KEY, JSON.stringify(data));
+        if (WAITLIST_ENDPOINT) {
+          fetch(WAITLIST_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ event: name, meta: meta || {}, lang: state.lang, ts: data.lastUpdated }),
+            keepalive: true
+          }).catch(() => {});
+        }
+      } catch (_) {}
+    }
+    function applyUrlLangOverride() {
+      const params = new URLSearchParams(location.search);
+      const urlLang = params.get('lang');
+      if (urlLang === 'en' || urlLang === 'zh') {
+        state.lang = urlLang;
+      }
+      if (params.get('admin') === '1') {
+        const btn = document.getElementById('btnFunnel');
+        if (btn) btn.style.display = 'inline-flex';
+      }
+    }
+    function syncStaticChromeI18n() {
+      document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
+      const setTxt = (id, en, zh) => { const el = document.getElementById(id); if (el) el.textContent = t(en, zh); };
+      setTxt('topbarTitle', 'NearHeart — Long-Distance Couple Space', 'NearHeart · 贴贴心 — 异地恋双城专属空间');
+      setTxt('topbarSub', 'Dual-Phone Live Space · Doodle-to-Lockscreen Wallpaper · Midnight Bottle · Pet Notes', '双人同步互动 · 涂鸦一键导出锁屏壁纸 · 午夜漂流瓶 · 轻纸条萌宠');
+      setTxt('btnCover', '✨ Cover', '✨ 看封面');
+      setTxt('btnSetup', '⚙️ Cities & Dates', '⚙️ 改双城/日期');
+      setTxt('btnInvite', '💌 Invite Partner', '💌 邀请 TA');
+      setTxt('btnLang', '中文 / EN', 'EN / 中文');
+      setTxt('btnPhotoText', '📷 Couple Photo', '📷 上传合照');
+      setTxt('btnShopText', '🛒 Pet Shop', '🛒 宠物商城');
+      setTxt('btnPaywall', '🎁 Gift Pass · $7.99', '🎁 早鸟礼券 · $7.99');
+      setTxt('btnReset', '↺ Reset', '↺ 重置演示');
+      setTxt('coverBadge', '✦ PRIVATE COUPLE SPACE FOR LONG DISTANCE ✦', '✦ 异地恋专属双向互动空间 ✦');
+      setTxt('coverSub', 'Miles apart, yet every doodle lands on their lockscreen', '隔着山海，也要把心动变成 TA 的锁屏壁纸');
+      setTxt('coverCta', '💗 Open Our Couple Space', '💗 开启我们的双城空间');
+      setTxt('coverFoot', 'Works on iPhone & Android · Zero App Download · HD Lockscreen Export', '苹果安卓浏览器直接用 · 无需下载 · 一键保存高清锁屏壁纸');
+      setTxt('setupBadge', '✦ STEP 1 / 2 · CUSTOMIZE YOUR SPACE ✦', '✦ STEP 1 / 2 · 定制双城空间 ✦');
+      setTxt('setupTitle', 'Choose Cities & Special Dates', '选择城市与重要日子');
+      setTxt('setupSub', 'Distance, time difference & meetup countdown update automatically', '选好后，距离、时差和见面倒计时会自动算好');
+      setTxt('lblSetupA', '🐻 My Name & City', '🐻 我的昵称 & 城市');
+      setTxt('lblSetupB', "🐰 Partner's Name & City", '🐰 TA 的昵称 & 城市');
+      setTxt('lblSetupMeetup', '🗓️ Next Meetup Date', '🗓️ 下次见面日期');
+      setTxt('lblSetupStarted', '💗 Anniversary Date', '💗 在一起纪念日');
+      setTxt('btnNextPet', 'Next: Adopt Your Couple Pet →', '下一步：领养你们的宠物 →');
+      setTxt('btnBackCover', '← Back to Cover', '← 返回封面');
+      setTxt('adoptBadge', '✦ STEP 2 / 2 · ADOPT YOUR PET ✦', '✦ STEP 2 / 2 · 领养专属宠物 ✦');
+      setTxt('adoptTitle', 'Adopt Your First Couple Pet', '领养你们的第一只小宠物');
+      setTxt('adoptSub', 'Send notes & check in daily so your little buddy grows with you', '每天和 TA 互动打卡，小家伙就会慢慢长大陪着你们');
+      setTxt('lblPetName', '🐾 Name Your Couple Pet', '🐾 给小宠物起个专属名字');
+      setTxt('btnAdoptEnter', '💗 Bring It Home & Enter Space', '💗 带它回家，进入双城空间');
+      setTxt('btnBackCities', '← Back to Cities & Dates', '← 返回修改城市与日期');
+    }
     function toggleLang() { state.lang = state.lang === 'zh' ? 'en' : 'zh'; render(); }
     function openPaywall() {
+      trackEvent('paywall_open');
+      document.getElementById('paywallStep1').style.display = 'block';
+      document.getElementById('paywallStep2').style.display = 'none';
+      document.getElementById('pwSubmittedBox').style.display = 'none';
+      document.getElementById('pwBadge').textContent = t('1 PAYS · BOTH PHONES UNLOCK', '一人开通 · 双方网页永久解锁');
+      document.getElementById('pwTitle').textContent = t('NearHeart Digital Gift Pass', 'NearHeart 异地恋数字礼物通行证');
       document.getElementById('paywallDesc').textContent = t(
-        "One subscription unlocks everything for BOTH phones — less than $0.13/day per person.",
-        "一人开通，两台手机同时解锁全部浪漫特权——每人每天不到 1 毛钱。"
+        "A private couple space you can gift your partner in 30 seconds — no app install needed.",
+        "30 秒送给 TA 的异地恋专属小站——苹果安卓免下载打开即用。"
       );
+      document.getElementById('pwPerks').innerHTML = state.lang === 'en' ? `
+        <div>💌 <b>Private Dual-City Couple Space</b> (iPhone &amp; Android Web)</div>
+        <div>📥 <b>Unlimited HD Lockscreen Wallpapers</b> (Turn doodles into lockscreens)</div>
+        <div>✨ <b>Includes 20 AI Doodle Magic Credits</b> (Ghibli / Sticker / Neon styles)</div>
+        <div>🍾 <b>Midnight Question Bottle + Couple Photo Album</b></div>
+      ` : `
+        <div>💌 <b>专属双城浪漫网页空间</b>（苹果安卓免下载通用）</div>
+        <div>📥 <b>无限次保存高清手机锁屏壁纸</b>（把涂鸦设成每日锁屏）</div>
+        <div>✨ <b>含 20 次 AI 涂鸦魔法额度</b>（宫崎骏/奶油贴纸/赛博霓虹）</div>
+        <div>🍾 <b>午夜双向漂流瓶 + 情侣拍立得相册</b></div>
+      `;
+      document.getElementById('pwOfferTitle').textContent = t('Early-Bird Couple Pass (One-Time)', '早鸟买断礼券（一次性付费）');
+      document.getElementById('pwOfferSub').textContent = t('50% OFF · Works on iPhone & Android Web', '限时 5 折 · 一次买断永久使用');
+      document.getElementById('pwBuyBtn').textContent = t('💗 Claim Early-Bird Pass — $7.99', '💗 抢早鸟买断礼券 — $7.99');
       document.getElementById('paywallModal').classList.add('open');
     }
+    function clickBuyIntent() {
+      trackEvent('buy_intent_click');
+      document.getElementById('paywallStep1').style.display = 'none';
+      document.getElementById('paywallStep2').style.display = 'block';
+      document.getElementById('pwWaitTitle').textContent = t("🎉 You're on the Early-Bird List!", '🎉 已为你锁定早鸟 5 折名额！');
+      document.getElementById('pwWaitDesc').textContent = t(
+        'Private Beta opens this week — leave your email to lock $7.99 (50% OFF) & get your private couple invite link first.',
+        '内测本周开放，留下邮箱立即锁定 $7.99（5 折）早鸟价，开放时第一时间发你专属双人链接。'
+      );
+      document.getElementById('pwSubmitEmailBtn').textContent = t('🔒 Lock $7.99 Early-Bird Spot', '🔒 锁定 $7.99 早鸟名额');
+    }
+    function submitEarlyBirdEmail(e) {
+      e.preventDefault();
+      const email = (document.getElementById('pwEmailInput').value || '').trim();
+      const devices = document.getElementById('pwDeviceSelect').value;
+      if (!email) return;
+      const data = getFunnelData();
+      data.leads.push({ email, devices, lang: state.lang, ts: new Date().toISOString() });
+      localStorage.setItem(FUNNEL_STORAGE_KEY, JSON.stringify(data));
+      trackEvent('email_submit', { email, devices });
+      const box = document.getElementById('pwSubmittedBox');
+      box.style.display = 'block';
+      box.textContent = t(
+        `✅ Locked for ${email} (${devices})! Check your inbox soon.`,
+        `✅ 已锁定 ${email}（${devices}）！内测开放将第一时间邮件通知你。`
+      );
+    }
     function closePaywall() { document.getElementById('paywallModal').classList.remove('open'); }
+    function openFunnelModal() {
+      const data = getFunnelData();
+      const c = data.counts || {};
+      const pv = c.page_view || 0;
+      const buy = c.buy_intent_click || 0;
+      const rate = pv > 0 ? ((buy / pv) * 100).toFixed(1) + '%' : '0%';
+      document.getElementById('funnelStatsBody').innerHTML = `
+        <div class="card" style="margin-bottom:8px;">
+          <div><b>PV (page_view):</b> ${pv}</div>
+          <div><b>封面进入 (cover_start):</b> ${c.cover_start || 0}</div>
+          <div><b>试用 AI 美颜 (ai_style_try):</b> ${c.ai_style_try || 0}</div>
+          <div><b>下载锁屏壁纸 (wallpaper_download):</b> ${c.wallpaper_download || 0}</div>
+          <div><b>打开付费窗 (paywall_open):</b> ${c.paywall_open || 0}</div>
+          <div><b>点击购买 (buy_intent_click):</b> <span style="color:var(--coral);font-weight:800;">${buy}</span> (转化率 ${rate})</div>
+          <div><b>提交邮箱 (email_submit):</b> <span style="color:var(--coral);font-weight:800;">${c.email_submit || 0}</span></div>
+        </div>
+        <div><b>已收集邮箱 (${(data.leads || []).length}):</b></div>
+        <div style="max-height:130px;overflow:auto;background:#FFF5F7;padding:6px 8px;border-radius:8px;margin-top:4px;font-size:11px;">
+          ${(data.leads || []).length ? data.leads.map(l => `${escapeHtml(l.email)} · ${escapeHtml(l.devices)} · ${l.lang}`).join('<br/>') : '暂无记录'}
+        </div>
+      `;
+      document.getElementById('funnelModal').classList.add('open');
+    }
+    function closeFunnelModal() { document.getElementById('funnelModal').classList.remove('open'); }
+    function copyFunnelCSV() {
+      const leads = getFunnelData().leads || [];
+      const csv = ['email,devices,lang,ts', ...leads.map(l => `${l.email},${l.devices},${l.lang},${l.ts}`)].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(csv).catch(() => {});
+      alert('已复制 ' + leads.length + ' 条 CSV 数据到剪贴板');
+    }
 
     function addCoins(amount) {
       state.coins += amount;
@@ -1461,6 +1642,7 @@
       document.getElementById('coverOverlay').classList.remove('hidden');
     }
     function enterAppFromCover() {
+      trackEvent('cover_start');
       document.getElementById('coverOverlay').classList.add('hidden');
       openSetup();
     }
@@ -1600,7 +1782,7 @@
 
     function setWidgetPhotoFromAlbum(imgUrl, idx) {
       state.photoDataUrl = imgUrl;
-      showToast(idx, t('📌 Set as Home Screen Widget backdrop!', '📌 已设为手机桌面小组件背景！'));
+      showToast(idx, t('📌 Set as Lockscreen Wallpaper backdrop!', '📌 已设为锁屏壁纸背景！'));
     }
 
     function setPrivacy(idx, mode) {
@@ -2208,7 +2390,90 @@
 
     function selectDoodleAIStyle(phoneId, aiStyleId) {
       state.drafts[phoneId].aiStyle = aiStyleId;
+      if (aiStyleId !== 'none') trackEvent('ai_style_try', { aiStyleId });
       render();
+    }
+    function downloadLockscreenWallpaper(idx) {
+      const p = state.phones[idx];
+      const other = state.phones[idx === 0 ? 1 : 0];
+      const latest = state.doodles[0];
+      const canvas = document.createElement('canvas');
+      canvas.width = 1170;
+      canvas.height = 2532;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 1170, 2532);
+      grad.addColorStop(0, '#FFE4EE');
+      grad.addColorStop(0.55, '#FFF5F7');
+      grad.addColorStop(1, '#FFD6E6');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1170, 2532);
+
+      const drawForeground = () => {
+        ctx.fillStyle = '#3D222D';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 148px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText(p.time || '22:16', 585, 360);
+        ctx.font = '600 40px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillStyle = '#E85D88';
+        ctx.fillText(`💗 ${state.daysLeft}d until meetup · ${state.distanceKm} km`, 585, 445);
+        ctx.fillStyle = '#8C6875';
+        ctx.font = '600 32px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText(`${t(p.cityEN, p.cityZH)} ${p.temp}  ↔  ${t(other.cityEN, other.cityZH)} ${other.temp}`, 585, 505);
+
+        // Card container
+        const cx = 95, cy = 680, cw = 980, ch = 820;
+        ctx.save();
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.beginPath();
+        ctx.roundRect(cx, cy, cw, ch, 56);
+        ctx.fill();
+        ctx.restore();
+
+        // Offscreen doodle render
+        const dCanvas = document.createElement('canvas');
+        dCanvas.style.width = (cw - 60) + 'px';
+        dCanvas.style.height = (ch - 140) + 'px';
+        Object.defineProperty(dCanvas, 'clientWidth', { value: (cw - 60) / 2 });
+        Object.defineProperty(dCanvas, 'clientHeight', { value: (ch - 140) / 2 });
+        drawStrokesOnCanvas(dCanvas, latest.strokes, latest.stickers, null, latest.aiStyle || 'none');
+        ctx.drawImage(dCanvas, cx + 30, cy + 30, cw - 60, ch - 140);
+
+        ctx.fillStyle = '#3D222D';
+        ctx.textAlign = 'left';
+        ctx.font = 'bold 34px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText((latest.caption || '').slice(0, 32), cx + 44, cy + ch - 46);
+        ctx.fillStyle = '#E85D88';
+        ctx.textAlign = 'right';
+        ctx.fillText(`💗 ${latest.author}`, cx + cw - 44, cy + ch - 46);
+
+        ctx.fillStyle = '#8C6875';
+        ctx.textAlign = 'center';
+        ctx.font = '600 30px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText('NearHeart · Couple Lockscreen Wallpaper', 585, 2390);
+
+        const a = document.createElement('a');
+        a.download = `nearheart-lockscreen-${Date.now()}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        trackEvent('wallpaper_download');
+        showToast(idx, t('📥 Saved HD Lockscreen PNG!', '📥 已保存高清锁屏壁纸 PNG！'));
+      };
+
+      if (state.photoDataUrl) {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.max(1170 / img.width, 2532 / img.height);
+          const iw = img.width * scale, ih = img.height * scale;
+          ctx.drawImage(img, (1170 - iw) / 2, (2532 - ih) / 2, iw, ih);
+          ctx.fillStyle = 'rgba(255, 240, 245, 0.42)';
+          ctx.fillRect(0, 0, 1170, 2532);
+          drawForeground();
+        };
+        img.onerror = drawForeground;
+        img.src = state.photoDataUrl;
+      } else {
+        drawForeground();
+      }
     }
     function copyInviteNote(idx) {
       const p = state.phones[idx];
@@ -2492,7 +2757,7 @@
           bodyHTML = `
             <div class="homescreen-wallpaper">
               <div style="font-size:11px;font-weight:700;color:var(--ink2);text-align:center;">
-                ${t('iOS Home Screen · Live Pink Widgets', 'iOS 手机桌面 · 粉嫩实时小组件')}
+                ${t('Phone Lockscreen Wallpaper Preview', '手机高清锁屏壁纸 · 实时预览')}
               </div>
               <div class="widget-box ${latest.style}">
                 ${paperDecoHTML(latest.style)}
@@ -2518,6 +2783,9 @@
                   <div style="font-size:10.5px;color:var(--coral);font-weight:700;">${otherMood.emoji} ${t(otherMood.en, otherMood.zh)}</div>
                 </div>
               </div>
+              <button class="primary" style="width:100%;justify-content:center;padding:11px;" onclick="downloadLockscreenWallpaper(${idx})">
+                📥 ${t('Download HD Lockscreen PNG', '保存高清锁屏壁纸 PNG')}
+              </button>
               <div class="app-icons">
                 <div class="app-icon">Photos</div><div class="app-icon">Maps</div>
                 <div class="app-icon" style="background:linear-gradient(135deg,#FF759F,#E85D88);color:#fff;font-weight:800;" onclick="switchTab(${idx},'bridge')">NearHeart</div>
@@ -2690,7 +2958,7 @@
                       <div style="font-size:11.5px;font-weight:700;line-height:1.3;">${escapeHtml(m.caption)}</div>
                       <div style="font-size:10px;color:var(--ink2);">📍 ${escapeHtml(m.loc)}</div>
                       <button style="width:100%;justify-content:center;font-size:10.5px;padding:5px;background:var(--petal);color:var(--coral);" onclick="setWidgetPhotoFromAlbum('${m.img}', ${idx})">
-                        ${t('Set as Widget', '设为桌面背景')}
+                        ${t('Use as Lockscreen BG', '设为锁屏背景')}
                       </button>
                     </div>
                   `).join('')}
@@ -3050,7 +3318,7 @@
                     <button class="header-icon-btn ${p.chatSearchOpen?'primary':''}" onclick="toggleChatSearch(${idx})" title="搜索或定位聊天记录">🔍</button>
                     <button class="header-icon-btn" onclick="openChatBgModal()" title="更换聊天背景">🖼️</button>
                   ` : ''}
-                  <button onclick="switchTab(${idx},'home')">${t('Widgets', '看桌面')}</button>
+                  <button onclick="switchTab(${idx},'home')">${t('Lockscreen', '锁屏壁纸')}</button>
                 </div>
               </div>
               ${bodyHTML}
@@ -3086,10 +3354,13 @@
           drawStrokesOnCanvas(document.getElementById(`wall-${p.id}-${wi}`), item.strokes, item.stickers, null, item.aiStyle || 'none');
         });
       });
+      syncStaticChromeI18n();
       saveState();
     }
 
     loadState();
+    applyUrlLangOverride();
+    trackEvent('page_view');
     if (state.hasEnteredApp) {
       document.getElementById('coverOverlay').classList.add('hidden');
     }
