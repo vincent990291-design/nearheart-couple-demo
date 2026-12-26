@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NearHeart — Long-Distance Couple Space &amp; Doodle Wallpaper</title>
+  <title>NearHeart — A Private Little World for Two</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
   <style>
     :root {
@@ -324,7 +324,7 @@
     <header class="app-header">
       <div>
         <div class="brand-title">NearHeart · 贴贴心</div>
-        <div class="brand-sub" id="headerSub">Long-Distance Couple Space</div>
+        <div class="brand-sub" id="headerSub">A Private Little World for Two</div>
       </div>
       <div class="header-actions">
         <button id="langBtn" onclick="toggleLang()">中文</button>
@@ -600,7 +600,7 @@
       document.getElementById('langBtn').textContent = app.lang === 'en' ? '中文' : 'EN';
       document.getElementById('headerSub').textContent = app.space
         ? `${app.space.me.displayName} ♥ ${app.space.partner ? app.space.partner.displayName : t('Waiting for partner', '等待 TA 加入')}`
-        : t('Long-Distance Couple Space', '异地恋双城专属空间');
+        : t('A Private Little World for Two', '只属于你们两人的实时小世界');
       const proBtn = document.getElementById('proBtn');
       proBtn.textContent = isPro() ? '👑 Pro' : t('🎁 $7.99', '🎁 $7.99 买断');
       document.getElementById('lbl-tab-bridge').textContent = t('Home', '双城');
@@ -895,7 +895,7 @@
       reader.readAsDataURL(file);
     }
 
-    // === Canvas Doodle Renderer & HD Lockscreen Export ===
+    // === Canvas Doodle Renderer & HD Keepsake PNG Export ===
     function drawStrokesOnCanvas(canvas, strokes, stickers, active, aiStyle = 'none') {
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -1051,7 +1051,7 @@
       canvas.onpointerleave = finish;
     }
 
-    function exportLockscreenPNG() {
+    function exportKeepsakePNG() {
       if (!app.space) return;
       const latest = app.doodles[0];
       const canvas = document.createElement('canvas');
@@ -1109,11 +1109,11 @@
       }
 
       const a = document.createElement('a');
-      a.download = `nearheart-lockscreen-${Date.now()}.png`;
+      a.download = `nearheart-doodle-keepsake-${Date.now()}.png`;
       a.href = canvas.toDataURL('image/png');
       a.click();
       trackEvent('wallpaper_export', { pro: isPro() });
-      showToast(isPro() ? t('📥 Saved watermark-free HD PNG!', '📥 已保存无水印高清锁屏 PNG！') : t('📥 Saved Free Preview PNG (Unlock Pro to remove watermark)', '📥 已保存带水印预览图（解锁 $7.99 去水印）'));
+      showToast(isPro() ? t('📥 Saved watermark-free HD PNG!', '📥 已保存无水印高清纪念图！') : t('📥 Saved Free Preview PNG (Unlock Pro to remove watermark)', '📥 已保存带水印预览图（解锁 $7.99 去水印）'));
     }
 
     // === Paywall, Waitlist & Gift Code ===
@@ -1122,22 +1122,22 @@
       document.getElementById('pwStep1').style.display = 'block';
       document.getElementById('pwStep2').style.display = 'none';
       document.getElementById('pwWaitSuccess').style.display = 'none';
-      document.getElementById('pwBadge').textContent = t('1 PAYS · BOTH PHONES UNLOCK', '一人开通 · 双方永久解锁');
-      document.getElementById('pwTitle').textContent = t('NearHeart Digital Gift Pass', 'NearHeart 异地恋数字礼物通行证');
+      document.getElementById('pwBadge').textContent = t('1 PAYS · BOTH PHONES UNLOCK', '一人买单 · 双方永久解锁');
+      document.getElementById('pwTitle').textContent = t('NearHeart Digital Gift Pass', 'NearHeart 情侣专属数字礼物卡');
       document.getElementById('pwDesc').textContent = t(
-        'Unlock permanent dual-phone sync, watermark-free lockscreen exports & all creative styles.',
-        '一次买断永久解锁双人实时同步、无水印高清锁屏导出与全部涂鸦样式。'
+        'No $60/yr subscription. Pay $7.99 once — both phones (iPhone & Android) unlock forever.',
+        '拒绝 $60/年自动续费！$7.99 一次买断，双方苹果/安卓手机永久解锁。'
       );
       document.getElementById('pwPerks').innerHTML = app.lang === 'en' ? `
-        <div>💌 <b>Permanent Dual-Phone Cloud Sync</b> (iPhone &amp; Android Web)</div>
-        <div>📥 <b>Watermark-Free HD Lockscreen PNG</b> (1170×2532 export)</div>
+        <div>🔗 <b>Zero App Download (iPhone + Android)</b> — Pair in 10 seconds with 1 link</div>
+        <div>📥 <b>Watermark-Free HD PNG Keepsakes</b> (save to Photos anytime)</div>
         <div>✨ <b>All 9 Papers, 4 Brushes &amp; 4 AI Styles</b> (Includes 20 AI credits)</div>
-        <div>🖼️ <b>Unlimited Couple Photo Album &amp; Midnight Bottles</b></div>
+        <div>🍾 <b>Anti-Peek Midnight Bottle, Shared Album &amp; Countdown</b></div>
       ` : `
-        <div>💌 <b>永久双人实时云端同步</b>（苹果安卓跨端通用）</div>
-        <div>📥 <b>无水印高清锁屏壁纸导出</b>（1170×2532 PNG）</div>
+        <div>🔗 <b>免下载跨系统 10 秒配对</b>（苹果/安卓点开即用）</div>
+        <div>📥 <b>无水印高清纪念图导出</b>（保存到相册自由使用）</div>
         <div>✨ <b>解锁全部 9 款信纸、4 款笔刷与 4 款美颜样式</b>（含 20 次 AI 额度）</div>
-        <div>🖼️ <b>无限情侣相册 + 午夜双向漂流瓶</b></div>
+        <div>🍾 <b>午夜双向漂流瓶 + 无限情侣相册 + 纪念日倒计时</b></div>
       `;
       document.getElementById('pwOfferTitle').textContent = t('Early-Bird Couple Pass (One-Time)', '早鸟买断礼券（一次性付费）');
       document.getElementById('pwOfferSub').textContent = t('50% OFF · Works on iPhone & Android Web', '限时 5 折 · 一次买断永久使用');
@@ -1212,7 +1212,7 @@
       if (app.authMode === 'need_email') {
         main.innerHTML = `
           <div class="hero-card" style="margin-top:12px;">
-            <div class="pill">✦ ${t('PRIVATE COUPLE SPACE', '异地恋双人私密空间')} ✦</div>
+            <div class="pill">✦ ${t('PRIVATE COUPLE SPACE', '二人专属私密空间')} ✦</div>
             <h1 style="font-family:Georgia,serif;font-size:26px;margin:12px 0 6px;">NearHeart · 贴贴心</h1>
             <p style="font-size:13px;color:var(--ink2);margin:0 0 14px;">${t('Enter your email for 1-click sign-in (works on iPhone & Android, no app download).', '输入邮箱一键登录（苹果安卓通用，免下载 App）。')}</p>
             ${app.magicEmailSent ? `
@@ -1235,7 +1235,7 @@
           <div class="hero-card">
             <div class="pill">✦ ${t('LIVE COUPLE SYNC', '真双人跨手机实时同步')} ✦</div>
             <h1 style="font-family:Georgia,serif;font-size:26px;margin:10px 0 6px;">NearHeart · 贴贴心</h1>
-            <p style="font-size:12.5px;color:var(--ink2);margin:0;">${t('Miles apart, yet every doodle lands on their lockscreen', '隔着山海，也要把心动变成 TA 的锁屏壁纸')}</p>
+            <p style="font-size:12.5px;color:var(--ink2);margin:0;">${t('Whether across the street or across the world — doodles, countdowns & notes in one private space (no app download)', '无论同城还是远隔山海，给你们一个免下载的二人专属实时小世界')}</p>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <button class="${app.onboardingMode === 'create' ? 'primary' : ''}" style="padding:10px;" onclick="app.onboardingMode='create';render();">${t('✨ Create Space', '✨ 创建双城空间')}</button>
@@ -1253,7 +1253,7 @@
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                 <div>
-                  <div style="font-size:12px;font-weight:700;margin-bottom:4px;">${t('Next Meetup', '下次见面')}</div>
+                  <div style="font-size:12px;font-weight:700;margin-bottom:4px;">${t('Next Date / Meetup', '下次约会 / 见面')}</div>
                   <input type="date" value="${app.draft.meetupDate}" onchange="app.draft.meetupDate=this.value" />
                 </div>
                 <div>
@@ -1309,8 +1309,8 @@
             </div>
           ` : ''}
           <div class="hero-card">
-            <div class="pill">✦ ${t('NEXT MEETUP', '下次见面')} ✦</div>
-            <div class="hero-days">${leftDays === 0 ? t('Meetup Day Today! 🎉', '就是今天见面啦 🎉') : (app.lang === 'en' ? `<span class="hero-num">${leftDays}</span> days left` : `还有 <span class="hero-num">${leftDays}</span> 天见面`)}</div>
+            <div class="pill">✦ ${t('NEXT DATE / MEETUP', '下次约会 / 见面')} ✦</div>
+            <div class="hero-days">${leftDays === 0 ? t('Special Day Today! 🎉', '就是今天啦 🎉') : (app.lang === 'en' ? `<span class="hero-num">${leftDays}</span> days left` : `还有 <span class="hero-num">${leftDays}</span> 天`)}</div>
             <div style="font-size:12px;color:var(--ink2);font-weight:700;">💗 ${t(`${togetherDays} days together`, `已相爱 ${togetherDays} 天`)} · 🪙 ${sp.coins}</div>
           </div>
 
@@ -1343,8 +1343,8 @@
 
           <div class="card" style="display:flex;flex-direction:column;gap:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <b style="font-size:13px;">🖼️ ${t('Latest Lockscreen Doodle', '最新锁屏涂鸦')}</b>
-              <button class="primary" style="padding:5px 10px;font-size:11px;" onclick="exportLockscreenPNG()">📥 ${t('Export Lockscreen PNG', '导出锁屏壁纸')}</button>
+              <b style="font-size:13px;">🖼️ ${t('Latest Couple Doodle', '最新双人涂鸦')}</b>
+              <button class="primary" style="padding:5px 10px;font-size:11px;" onclick="exportKeepsakePNG()">📥 ${t('Save HD PNG', '保存高清纪念图')}</button>
             </div>
             ${app.doodles[0] ? `
               <div class="widget-box ${(STYLES.find(s=>s.id===app.doodles[0].background_style)||STYLES[0]).cls}">
@@ -1398,7 +1398,7 @@
           <input type="text" placeholder="${t('Leave a sweet caption...', '写一句悄悄话...')}" value="${escapeHtml(app.draft.doodleCaption)}" oninput="app.draft.doodleCaption=this.value" />
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <button class="primary" style="padding:12px;" onclick="sendDoodle()">📌 ${t('Send to Partner', '发送给 TA')}</button>
-            <button style="padding:12px;" onclick="exportLockscreenPNG()">📥 ${t('Lockscreen PNG', '导出锁屏壁纸')}</button>
+            <button style="padding:12px;" onclick="exportKeepsakePNG()">📥 ${t('Save HD PNG', '保存高清纪念图')}</button>
           </div>
           <div style="font-size:12px;font-weight:800;">🖼️ ${t('Memory Wall', '涂鸦墙')} (${app.doodles.length})</div>
           <div class="wall-scroll">
