@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NearHeart — A Private Little World for Two</title>
+  <title>NearHeart — A Private Corner of the Internet for Two</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
   <style>
     :root {
@@ -323,11 +323,11 @@
     <div class="toast" id="toast"></div>
     <header class="app-header">
       <div>
-        <div class="brand-title">NearHeart · 贴贴心</div>
-        <div class="brand-sub" id="headerSub">A Private Little World for Two</div>
+        <div class="brand-title" id="brandTitle">NearHeart</div>
+        <div class="brand-sub" id="headerSub">A Private Corner of the Internet for Two</div>
       </div>
       <div class="header-actions">
-        <button id="langBtn" onclick="toggleLang()">中文</button>
+        <button id="langBtn" onclick="toggleLang()" title="Language">🌐</button>
         <button id="proBtn" class="primary" onclick="openPaywall()">🎁 $7.99</button>
       </div>
     </header>
@@ -416,21 +416,21 @@
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
     const CITIES = [
+      { id: 'newyork', zh: '纽约', en: 'New York', lat: 40.7128, lng: -74.0060, tz: -5 },
+      { id: 'london', zh: '伦敦', en: 'London', lat: 51.5072, lng: -0.1276, tz: 0 },
+      { id: 'losangeles', zh: '洛杉矶', en: 'Los Angeles', lat: 34.0522, lng: -118.2437, tz: -8 },
+      { id: 'toronto', zh: '多伦多', en: 'Toronto', lat: 43.6532, lng: -79.3832, tz: -5 },
+      { id: 'sydney', zh: '悉尼', en: 'Sydney', lat: -33.8688, lng: 151.2093, tz: 11 },
+      { id: 'paris', zh: '巴黎', en: 'Paris', lat: 48.8566, lng: 2.3522, tz: 1 },
+      { id: 'tokyo', zh: '东京', en: 'Tokyo', lat: 35.6762, lng: 139.6503, tz: 9 },
+      { id: 'seoul', zh: '首尔', en: 'Seoul', lat: 37.5665, lng: 126.9780, tz: 9 },
+      { id: 'singapore', zh: '新加坡', en: 'Singapore', lat: 1.3521, lng: 103.8198, tz: 8 },
       { id: 'shanghai', zh: '上海', en: 'Shanghai', lat: 31.2304, lng: 121.4737, tz: 8 },
       { id: 'taipei', zh: '台北', en: 'Taipei', lat: 25.0330, lng: 121.5654, tz: 8 },
       { id: 'beijing', zh: '北京', en: 'Beijing', lat: 39.9042, lng: 116.4074, tz: 8 },
       { id: 'shenzhen', zh: '深圳', en: 'Shenzhen', lat: 22.5431, lng: 114.0579, tz: 8 },
       { id: 'hongkong', zh: '香港', en: 'Hong Kong', lat: 22.3193, lng: 114.1694, tz: 8 },
-      { id: 'tokyo', zh: '东京', en: 'Tokyo', lat: 35.6762, lng: 139.6503, tz: 9 },
-      { id: 'seoul', zh: '首尔', en: 'Seoul', lat: 37.5665, lng: 126.9780, tz: 9 },
-      { id: 'singapore', zh: '新加坡', en: 'Singapore', lat: 1.3521, lng: 103.8198, tz: 8 },
-      { id: 'sydney', zh: '悉尼', en: 'Sydney', lat: -33.8688, lng: 151.2093, tz: 11 },
-      { id: 'london', zh: '伦敦', en: 'London', lat: 51.5072, lng: -0.1276, tz: 0 },
-      { id: 'paris', zh: '巴黎', en: 'Paris', lat: 48.8566, lng: 2.3522, tz: 1 },
-      { id: 'newyork', zh: '纽约', en: 'New York', lat: 40.7128, lng: -74.0060, tz: -5 },
-      { id: 'losangeles', zh: '洛杉矶', en: 'Los Angeles', lat: 34.0522, lng: -118.2437, tz: -8 },
-      { id: 'vancouver', zh: '温哥华', en: 'Vancouver', lat: 49.2827, lng: -123.1207, tz: -8 },
-      { id: 'toronto', zh: '多伦多', en: 'Toronto', lat: 43.6532, lng: -79.3832, tz: -5 }
+      { id: 'vancouver', zh: '温哥华', en: 'Vancouver', lat: 49.2827, lng: -123.1207, tz: -8 }
     ];
 
     const MOODS = [
@@ -472,12 +472,12 @@
     const COLORS = ['#3D222D', '#E85D88', '#FF8FAB', '#D93848', '#F4845F', '#E9C46A', '#5BB381', '#3A86FF', '#8E54E9', '#FFFFFF'];
     const STICKERS = ['💋', '🎀', '🍓', '🐾', '✨', '💌', '🐱', '🌙', '🧸', '🐰', '🌸', '🫶', '☕️', '✈️', '🌹', '🫧'];
     const CHECKINS = [
-      { id: 'missYou', emoji: '❤️', en: 'Miss You', zh: '想你心跳', reward: 5 },
+      { id: 'missYou', emoji: '❤️', en: 'Thinking of u', zh: '想你心跳', reward: 5 },
       { id: 'goodnight', emoji: '🌙', en: 'Goodnight', zh: '晚安打卡', reward: 20 },
-      { id: 'goodMorning', emoji: '☀️', en: 'Morning', zh: '早安打卡', reward: 15 },
-      { id: 'drinkWater', emoji: '💧', en: 'Drink Water', zh: '提醒喝水', reward: 10 },
-      { id: 'mealReport', emoji: '🍽️', en: 'Eat Well', zh: '好好吃饭', reward: 15 },
-      { id: 'safeHome', emoji: '📸', en: 'Photo Check-in', zh: '照片打卡', reward: 15 }
+      { id: 'goodMorning', emoji: '☀️', en: 'Good morning', zh: '早安打卡', reward: 15 },
+      { id: 'drinkWater', emoji: '💧', en: 'Hydrate check', zh: '提醒喝水', reward: 10 },
+      { id: 'mealReport', emoji: '🍽️', en: 'Ate well', zh: '好好吃饭', reward: 15 },
+      { id: 'safeHome', emoji: '📸', en: 'Share a pic', zh: '照片打卡', reward: 15 }
     ];
 
     const DAILY_QUESTIONS = [
@@ -503,8 +503,8 @@
       realtimeChannel: null,
       draft: {
         name: '',
-        cityId: 'shanghai',
-        partnerCityId: 'taipei',
+        cityId: 'newyork',
+        partnerCityId: 'london',
         meetupDate: defaultDateStr(30),
         startedDate: defaultDateStr(-365),
         petName: 'Mochi',
@@ -577,7 +577,10 @@
     function applyUrlParams() {
       const params = new URLSearchParams(location.search);
       const l = params.get('lang');
-      if (l === 'en' || l === 'zh') app.lang = l;
+      if (l === 'en' || l === 'zh') {
+        app.lang = l;
+        if (l === 'zh' && app.draft.cityId === 'newyork') app.draft.cityId = 'shanghai';
+      }
       const j = (params.get('join') || '').trim().toUpperCase();
       if (j) {
         app.joinCodeFromUrl = j;
@@ -597,10 +600,11 @@
 
     function updateChromeI18n() {
       document.documentElement.lang = app.lang === 'en' ? 'en' : 'zh-CN';
-      document.getElementById('langBtn').textContent = app.lang === 'en' ? '中文' : 'EN';
+      document.getElementById('brandTitle').textContent = t('NearHeart', 'NearHeart · 贴贴心');
+      document.getElementById('langBtn').textContent = app.lang === 'en' ? '🌐' : '🌐 EN';
       document.getElementById('headerSub').textContent = app.space
         ? `${app.space.me.displayName} ♥ ${app.space.partner ? app.space.partner.displayName : t('Waiting for partner', '等待 TA 加入')}`
-        : t('A Private Little World for Two', '只属于你们两人的实时小世界');
+        : t('A Private Corner of the Internet for Two', '只属于你们两人的实时小世界');
       const proBtn = document.getElementById('proBtn');
       proBtn.textContent = isPro() ? '👑 Pro' : t('🎁 $7.99', '🎁 $7.99 买断');
       document.getElementById('lbl-tab-bridge').textContent = t('Home', '双城');
@@ -1125,14 +1129,14 @@
       document.getElementById('pwBadge').textContent = t('1 PAYS · BOTH PHONES UNLOCK', '一人买单 · 双方永久解锁');
       document.getElementById('pwTitle').textContent = t('NearHeart Digital Gift Pass', 'NearHeart 情侣专属数字礼物卡');
       document.getElementById('pwDesc').textContent = t(
-        'No $60/yr subscription. Pay $7.99 once — both phones (iPhone & Android) unlock forever.',
+        'Cheaper than two iced coffees — $7.99 once. No subscription. Both phones (iPhone & Android) unlock forever.',
         '拒绝 $60/年自动续费！$7.99 一次买断，双方苹果/安卓手机永久解锁。'
       );
       document.getElementById('pwPerks').innerHTML = app.lang === 'en' ? `
-        <div>🔗 <b>Zero App Download (iPhone + Android)</b> — Pair in 10 seconds with 1 link</div>
-        <div>📥 <b>Watermark-Free HD PNG Keepsakes</b> (save to Photos anytime)</div>
-        <div>✨ <b>All 9 Papers, 4 Brushes &amp; 4 AI Styles</b> (Includes 20 AI credits)</div>
-        <div>🍾 <b>Anti-Peek Midnight Bottle, Shared Album &amp; Countdown</b></div>
+        <div>🔗 <b>No App Download (iPhone + Android)</b> — Pair in seconds with 1 private link</div>
+        <div>🎨 <b>Shared Fridge Door for Doodles</b> — Save watermark-free PNGs to Camera Roll</div>
+        <div>💌 <b>No-Peeking Daily Prompt</b> — Neither sees the answer until you both reply</div>
+        <div>🖼️ <b>Unlimited Photo Wall, Countdowns &amp; Bucket List</b></div>
       ` : `
         <div>🔗 <b>免下载跨系统 10 秒配对</b>（苹果/安卓点开即用）</div>
         <div>📥 <b>无水印高清纪念图导出</b>（保存到相册自由使用）</div>
@@ -1234,8 +1238,8 @@
         main.innerHTML = `
           <div class="hero-card">
             <div class="pill">✦ ${t('LIVE COUPLE SYNC', '真双人跨手机实时同步')} ✦</div>
-            <h1 style="font-family:Georgia,serif;font-size:26px;margin:10px 0 6px;">NearHeart · 贴贴心</h1>
-            <p style="font-size:12.5px;color:var(--ink2);margin:0;">${t('Whether across the street or across the world — doodles, countdowns & notes in one private space (no app download)', '无论同城还是远隔山海，给你们一个免下载的二人专属实时小世界')}</p>
+            <h1 style="font-family:Georgia,serif;font-size:26px;margin:10px 0 6px;">${t('NearHeart', 'NearHeart · 贴贴心')}</h1>
+            <p style="font-size:12.5px;color:var(--ink2);margin:0;">${t('Stop letting your sweetest moments get buried in iMessage. A cozy private web space for two — no app download.', '无论同城还是远隔山海，给你们一个免下载的二人专属实时小世界')}</p>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <button class="${app.onboardingMode === 'create' ? 'primary' : ''}" style="padding:10px;" onclick="app.onboardingMode='create';render();">${t('✨ Create Space', '✨ 创建双城空间')}</button>
@@ -1245,7 +1249,7 @@
             <div class="card" style="display:flex;flex-direction:column;gap:10px;">
               <div>
                 <div style="font-size:12px;font-weight:700;margin-bottom:4px;">${t('Your Nickname', '你的昵称')}</div>
-                <input type="text" placeholder="Milo" value="${escapeHtml(app.draft.name)}" oninput="app.draft.name=this.value" />
+                <input type="text" placeholder="Alex" value="${escapeHtml(app.draft.name)}" oninput="app.draft.name=this.value" />
               </div>
               <div>
                 <div style="font-size:12px;font-weight:700;margin-bottom:4px;">${t('Your City', '你所在的城市')}</div>
@@ -1343,8 +1347,8 @@
 
           <div class="card" style="display:flex;flex-direction:column;gap:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <b style="font-size:13px;">🖼️ ${t('Latest Couple Doodle', '最新双人涂鸦')}</b>
-              <button class="primary" style="padding:5px 10px;font-size:11px;" onclick="exportKeepsakePNG()">📥 ${t('Save HD PNG', '保存高清纪念图')}</button>
+              <b style="font-size:13px;">🖼️ ${t('Shared Fridge Wall', '最新双人涂鸦')}</b>
+              <button class="primary" style="padding:5px 10px;font-size:11px;" onclick="exportKeepsakePNG()">📥 ${t('Save to Camera Roll', '保存高清纪念图')}</button>
             </div>
             ${app.doodles[0] ? `
               <div class="widget-box ${(STYLES.find(s=>s.id===app.doodles[0].background_style)||STYLES[0]).cls}">
@@ -1357,12 +1361,12 @@
             ` : `<div style="font-size:12px;color:var(--ink2);text-align:center;padding:18px 0;">${t('No doodles yet — tap Doodle below to draw your first one!', '还没有涂鸦，点下方「涂鸦」画第一张吧！')}</div>`}
           </div>
 
-          <div style="font-size:12.5px;font-weight:800;">✨ ${t('Daily Check-Ins (+Coins)', '每日情侣打卡赚金币')}</div>
+          <div style="font-size:12.5px;font-weight:800;">✨ ${t('Little Rituals', '每日情侣打卡赚金币')}</div>
           <div class="checkin-grid">
             ${CHECKINS.map(c => `
               <button class="checkin-btn" onclick="doCheckIn('${c.id}', ${c.reward})">
                 <span>${c.emoji} ${t(c.en, c.zh)}</span>
-                <span style="font-size:10.5px;color:var(--coral);">+${c.reward} 🪙</span>
+                <span style="font-size:10.5px;color:var(--coral);">${app.lang === 'en' ? 'Send' : `+${c.reward} 🪙`}</span>
               </button>
             `).join('')}
           </div>
@@ -1398,9 +1402,9 @@
           <input type="text" placeholder="${t('Leave a sweet caption...', '写一句悄悄话...')}" value="${escapeHtml(app.draft.doodleCaption)}" oninput="app.draft.doodleCaption=this.value" />
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <button class="primary" style="padding:12px;" onclick="sendDoodle()">📌 ${t('Send to Partner', '发送给 TA')}</button>
-            <button style="padding:12px;" onclick="exportKeepsakePNG()">📥 ${t('Save HD PNG', '保存高清纪念图')}</button>
+            <button style="padding:12px;" onclick="exportKeepsakePNG()">📥 ${t('Save to Camera Roll', '保存高清纪念图')}</button>
           </div>
-          <div style="font-size:12px;font-weight:800;">🖼️ ${t('Memory Wall', '涂鸦墙')} (${app.doodles.length})</div>
+          <div style="font-size:12px;font-weight:800;">🖼️ ${t('Shared Fridge Wall', '涂鸦墙')} (${app.doodles.length})</div>
           <div class="wall-scroll">
             ${app.doodles.map((item, idx) => `
               <div class="wall-item">
@@ -1447,7 +1451,7 @@
           </div>
 
           <div class="card">
-            <div class="pill" style="margin-bottom:6px;">🍾 ${t('Midnight Bottle · Anti-Peek', '午夜漂流瓶 · 互写拆封')}</div>
+            <div class="pill" style="margin-bottom:6px;">💌 ${t('Daily Prompt · No Peeking', '午夜漂流瓶 · 互写拆封')}</div>
             <div style="font-size:14px;font-weight:800;font-family:Georgia,serif;margin-bottom:8px;">${t(qObj.en, qObj.zh)}</div>
             ${b.my_answer && b.partner_answer ? `
               <div class="card" style="background:var(--paper);margin-bottom:6px;padding:10px;">
@@ -1467,7 +1471,7 @@
             ` : `
               ${b.partner_has_answered ? `<div class="pill" style="margin-bottom:8px;">✨ ${t('Partner answered! Reply to unlock.', 'TA 已写完！写下你的回答立刻拆封')}</div>` : ''}
               <textarea rows="2" placeholder="${t('Write your answer...', '写下你的回答...')}" oninput="app.draft.bottleText=this.value">${escapeHtml(app.draft.bottleText)}</textarea>
-              <button class="primary" style="width:100%;margin-top:8px;padding:10px;" onclick="submitBottle()">💌 ${t('Seal & Send Bottle', '封存漂流瓶')}</button>
+              <button class="primary" style="width:100%;margin-top:8px;padding:10px;" onclick="submitBottle()">💌 ${t('Lock My Answer', '封存漂流瓶')}</button>
             `}
           </div>
         `;
