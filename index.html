@@ -411,7 +411,7 @@
     const SUPABASE_URL = 'https://mnekufqwhurghdxcrjfj.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_H_6CO4Dttlbi3puJhj5rUA_NtTLQ43m';
     // Paste your Lemon Squeezy / Gumroad / PayPal.me checkout URL below to go live with direct payment:
-    const PAYMENT_CHECKOUT_URL = '';
+    const PAYMENT_CHECKOUT_URL = 'https://vincenttw.gumroad.com/l/nearheart';
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
@@ -1179,10 +1179,19 @@
 
     async function redeemGiftCode() {
       if (!app.space) { showToast(t('Create or join a couple space first!', '请先创建或加入双城空间再兑换')); return; }
-      const code = (document.getElementById('giftCodeInput').value || '').trim().toUpperCase();
+      const rawCode = (document.getElementById('giftCodeInput').value || '').trim();
+      const code = rawCode.toUpperCase();
       if (!code) return;
       const { error } = await sb.rpc('redeem_gift_code', { p_couple_id: app.space.id, p_code: code });
-      if (error) { showToast(error.message); return; }
+      if (error) {
+        const { data: gumData, error: gumErr } = await sb.functions.invoke('verify-gumroad-license', {
+          body: { couple_id: app.space.id, license_key: rawCode }
+        });
+        if (gumErr || !gumData?.isProUnlocked) {
+          showToast(gumData?.error || gumErr?.message || error.message);
+          return;
+        }
+      }
       trackEvent('gift_redeemed', { code });
       await refreshSpace();
       closePaywall();

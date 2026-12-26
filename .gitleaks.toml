@@ -1,0 +1,8 @@
+title = "NearHeart gitleaks config"
+
+[allowlist]
+description = "Allow intentionally public Supabase client publishable keys (sb_publishable_*) protected by RLS"
+regexTarget = "secret"
+regexes = [
+  '''^sb_publishable_[A-Za-z0-9_-]+$'''
+]
