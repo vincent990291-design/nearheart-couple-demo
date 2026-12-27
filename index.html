@@ -834,6 +834,40 @@
       render();
     }
 
+    async function sendQuickAction(kind) {
+      if (!app.space) return;
+      const petName = (app.space.spirit && app.space.spirit.name) || 'Mochi';
+      const bodyMap = {
+        pat: t(`🫶 gently patted ${petName}'s head!`, `🫶 轻轻摸了摸 ${petName} 的小脑袋！`),
+        hug: t('🫂 sent you a big warm hug!', '🫂 隔空给你一个大大的抱抱！'),
+        streak: t('🔥 keeping our streak alive today!', '🔥 今日份火花续上啦！')
+      };
+      const body = bodyMap[kind] || bodyMap.pat;
+      const { error } = await sb.rpc('send_chat_and_feed_spirit', {
+        p_couple_id: app.space.id,
+        p_sender_name: app.space.me.displayName,
+        p_body: body
+      });
+      if (error) { showToast(error.message); return; }
+      await refreshSpace();
+      showToast(t(`✨ +15 EXP for ${petName}!`, `✨ ${petName} 经验 +15！`));
+      render();
+    }
+
+    async function reactDailyPrompt(emoji) {
+      if (!app.space) return;
+      const body = t(`${emoji} reacted to today's Daily Prompt!`, `${emoji} 回应了今天的漂流瓶答案！`);
+      const { error } = await sb.rpc('send_chat_and_feed_spirit', {
+        p_couple_id: app.space.id,
+        p_sender_name: app.space.me.displayName,
+        p_body: body
+      });
+      if (error) { showToast(error.message); return; }
+      await refreshSpace();
+      showToast(t(`${emoji} Sent to your partner!`, `${emoji} 已发送回应给 TA！`));
+      render();
+    }
+
     async function submitBottle() {
       if (!app.space) return;
       const body = (app.draft.bottleText || '').trim();
@@ -1146,15 +1180,15 @@
         '拒绝 $60/年自动续费！$7.99 一次买断，双方苹果/安卓手机永久解锁。'
       );
       document.getElementById('pwPerks').innerHTML = app.lang === 'en' ? `
-        <div>🔗 <b>No App Download (iPhone + Android)</b> — Pair in seconds with 1 private link</div>
-        <div>🎨 <b>Shared Fridge Door for Doodles</b> — Save watermark-free PNGs to Camera Roll</div>
-        <div>💌 <b>No-Peeking Daily Prompt</b> — Neither sees the answer until you both reply</div>
-        <div>🖼️ <b>Unlimited Photo Wall, Countdowns &amp; Bucket List</b></div>
+        <div>🎨 <b>All 9 Cute Papers, 4 Brushes &amp; 4 Magic Doodle Styles</b> (unlimited)</div>
+        <div>📥 <b>Watermark-Free HD PNG Saves</b> straight to your Camera Roll</div>
+        <div>🖼️ <b>Unlimited Polaroid Photo Wall</b> (free plan includes 2 photos)</div>
+        <div>🔗 <b>1 Pays, Both Phones Unlock Forever</b> — iPhone &amp; Android, zero subscription</div>
       ` : `
-        <div>🔗 <b>免下载跨系统 10 秒配对</b>（苹果/安卓点开即用）</div>
-        <div>📥 <b>无水印高清纪念图导出</b>（保存到相册自由使用）</div>
-        <div>✨ <b>解锁全部 9 款信纸、4 款笔刷与 4 款美颜样式</b>（含 20 次 AI 额度）</div>
-        <div>🍾 <b>午夜双向漂流瓶 + 无限情侣相册 + 纪念日倒计时</b></div>
+        <div>🎨 <b>解锁全部 9 款信纸、4 款画笔与 4 款涂鸦美颜特效</b>（无限次使用）</div>
+        <div>📥 <b>无水印高清纪念图 PNG 导出</b>（保存到相册自由使用）</div>
+        <div>🖼️ <b>无限张情侣拍立得相册</b>（免费版限 2 张）</div>
+        <div>🔗 <b>一人买单、双方苹果/安卓手机永久解锁</b>，永不自动续费</div>
       `;
       document.getElementById('pwOfferTitle').textContent = t('Early-Bird Couple Pass (One-Time)', '早鸟买断礼券（一次性付费）');
       document.getElementById('pwOfferSub').textContent = t('50% OFF · Works on iPhone & Android Web', '限时 5 折 · 一次买断永久使用');
@@ -1230,7 +1264,7 @@
         main.innerHTML = `
           <div class="hero-card" style="margin-top:12px;">
             <div class="pill">✦ ${t('PRIVATE COUPLE SPACE', '二人专属私密空间')} ✦</div>
-            <h1 style="font-family:Georgia,serif;font-size:26px;margin:12px 0 6px;">NearHeart · 贴贴心</h1>
+            <h1 style="font-family:Georgia,serif;font-size:26px;margin:12px 0 6px;">${t('NearHeart', 'NearHeart · 贴贴心')}</h1>
             <p style="font-size:13px;color:var(--ink2);margin:0 0 14px;">${t('Enter your email for 1-click sign-in (works on iPhone & Android, no app download).', '输入邮箱一键登录（苹果安卓通用，免下载 App）。')}</p>
             ${app.magicEmailSent ? `
               <div class="card" style="background:#FFF8FA;border-color:var(--coral);color:var(--coral);font-weight:700;font-size:13px;">
@@ -1439,23 +1473,43 @@
         const qObj = DAILY_QUESTIONS[new Date().getDate() % DAILY_QUESTIONS.length];
         const b = app.bottle || {};
         main.innerHTML = `
-          <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
-            <div>
-              <b style="font-size:14px;">🐣 ${escapeHtml(spirit.name)} · Lv.${lv}</b>
-              <div style="font-size:11px;color:var(--ink2);">🔥 ${spirit.chatStreakDays || 1} ${t('day streak', '天火花')} · EXP ${(spirit.exp || 0) % 100}/100</div>
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FFF2CC,#FFE0EA);border:2px solid #F7C2D5;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <circle cx="18" cy="19" r="13" fill="#FFF7DF" stroke="#5A3442" stroke-width="2"/>
+                  <circle cx="13.5" cy="17.5" r="1.7" fill="#5A3442"/>
+                  <circle cx="22.5" cy="17.5" r="1.7" fill="#5A3442"/>
+                  <ellipse cx="10.5" cy="20.5" rx="2.2" ry="1.3" fill="#FF9BB8"/>
+                  <ellipse cx="25.5" cy="20.5" rx="2.2" ry="1.3" fill="#FF9BB8"/>
+                  <path d="M15.2 21.2Q18 23.6 20.8 21.2" stroke="#5A3442" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
+              <div>
+                <b style="font-size:14px;">${escapeHtml(spirit.name)} · Lv.${lv}</b>
+                <div style="font-size:11px;color:var(--ink2);">🔥 ${spirit.chatStreakDays || 1}-${t('day streak', '天火花')} · EXP ${(spirit.exp || 0) % 100}/100</div>
+              </div>
             </div>
-            <span class="pill">🪙 ${sp.coins}</span>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+              <span class="pill">+15 EXP</span>
+              <span style="font-size:11px;color:var(--ink2);font-weight:700;">🪙 ${sp.coins}</span>
+            </div>
           </div>
 
           <div class="card">
-            <b style="font-size:13px;">💬 ${t('Couple Notes', '双人轻纸条')}</b>
+            <b style="font-size:13px;">💬 ${t('Couple Chat & Pet', '双人轻纸条与小宠')}</b>
             <div class="chat-list" id="chatListBox">
-              ${app.messages.length === 0 ? `<div style="text-align:center;color:var(--ink2);font-size:12px;padding:18px 0;">${t('Send the first note to light up today’s streak!', '发第一条纸条点亮今日火花吧～')}</div>` : app.messages.map(m => `
+              ${app.messages.length === 0 ? `<div style="text-align:center;color:var(--ink2);font-size:12px;padding:18px 0;">${t('Send the first note or pat your pet to light up today’s streak!', '发第一条纸条或摸摸小宠，点亮今日火花吧～')}</div>` : app.messages.map(m => `
                 <div class="chat-row ${m.sender_id === app.user.id ? 'me' : 'other'}">
                   <div style="font-size:10px;color:var(--ink2);margin:0 4px 2px;">${escapeHtml(m.sender_name)}</div>
                   <div class="chat-bubble">${escapeHtml(m.body)}</div>
                 </div>
               `).join('')}
+            </div>
+            <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+              <button style="padding:5px 10px;font-size:11.5px;background:#FFF7FA;" onclick="sendQuickAction('pat')">🫶 ${t('Pat', '摸摸头')}</button>
+              <button style="padding:5px 10px;font-size:11.5px;background:#FFF7FA;" onclick="sendQuickAction('hug')">🫂 ${t('Hug', '抱抱')}</button>
+              <button style="padding:5px 10px;font-size:11.5px;background:#FFF7FA;" onclick="sendQuickAction('streak')">🔥 ${t('Streak', '续火花')}</button>
             </div>
             <div style="display:flex;gap:6px;margin-top:8px;">
               <input type="text" placeholder="${t('Write a note...', '给 TA 留一句话...')}" value="${escapeHtml(app.draft.chatText)}" oninput="app.draft.chatText=this.value" onkeydown="if(event.key==='Enter')sendChatMessage()" />
@@ -1474,6 +1528,11 @@
               <div class="card" style="background:var(--paper);padding:10px;">
                 <b style="font-size:11px;color:var(--coral-deep);">${b.partner_answer.mood_emoji || '💌'} ${escapeHtml(b.partner_answer.author_name)}</b>
                 <div style="font-size:13px;margin-top:2px;">${escapeHtml(b.partner_answer.body)}</div>
+              </div>
+              <div style="display:flex;justify-content:center;gap:10px;margin-top:10px;">
+                <button style="width:40px;height:40px;padding:0;font-size:18px;" onclick="reactDailyPrompt('❤️')" title="Love">❤️</button>
+                <button style="width:40px;height:40px;padding:0;font-size:18px;" onclick="reactDailyPrompt('🥹')" title="Touched">🥹</button>
+                <button style="width:40px;height:40px;padding:0;font-size:18px;" onclick="reactDailyPrompt('🫂')" title="Hug">🫂</button>
               </div>
             ` : b.my_answer ? `
               <div class="card" style="background:var(--paper);padding:10px;margin-bottom:6px;">
